@@ -6,6 +6,7 @@ Generates TTS audio and word-level timestamps
 
 import subprocess
 import json
+import re
 from pathlib import Path
 from dataclasses import dataclass, asdict
 from typing import List
@@ -17,6 +18,47 @@ PIPER_ENV = Path.home() / "piper-env"
 PIPER_VOICES = Path.home() / "piper-voices"
 VOICE_AMY = PIPER_VOICES / "en_US-amy-medium.onnx"
 VOICE_LESSAC = PIPER_VOICES / "en_US-lessac-medium.onnx"
+
+
+# Pronunciation dictionary for TTS
+# Maps words/acronyms to phonetic spellings
+PRONUNCIATIONS = {
+    "OSINT": "oh-sint",
+    "osint": "oh-sint",
+    "Osint": "oh-sint",
+    "API": "A P I",
+    "APIs": "A P I s",
+    "CLI": "C L I",
+    "SQL": "sequel",
+    "HTTPS": "H T T P S",
+    "HTTP": "H T T P",
+    "URL": "U R L",
+    "URLs": "U R L s",
+    "JSON": "jay-son",
+    "YAML": "yammel",
+    "AWS": "A W S",
+    "OAuth": "oh-auth",
+    "SSH": "S S H",
+    "VPN": "V P N",
+    "DNS": "D N S",
+    "IP": "I P",
+    "GPU": "G P U",
+    "CPU": "C P U",
+    "RAM": "ram",
+    "SSD": "S S D",
+    "AI": "A I",
+    "ML": "M L",
+    "LLM": "L L M",
+    "NLP": "N L P",
+}
+
+
+def apply_pronunciations(text: str) -> str:
+    """Replace technical terms with phonetic spellings for TTS"""
+    for term, pronunciation in PRONUNCIATIONS.items():
+        # Use word boundary matching to avoid partial replacements
+        text = re.sub(rf'\b{re.escape(term)}\b', pronunciation, text)
+    return text
 
 
 @dataclass
@@ -38,6 +80,9 @@ def generate_audio(text: str, output_path: Path, voice: str = "amy") -> Path:
 
     if not text or not text.strip():
         raise ValueError("Text cannot be empty")
+
+    # Apply pronunciation fixes for acronyms/technical terms
+    text = apply_pronunciations(text)
 
     voice_model = VOICE_AMY if voice == "amy" else VOICE_LESSAC
 

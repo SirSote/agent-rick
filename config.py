@@ -23,7 +23,7 @@ COMFYUI_URL = os.getenv("COMFYUI_URL", "http://localhost:8188")
 
 # Ollama
 OLLAMA_URL = os.getenv("OLLAMA_URL", "http://localhost:11434")
-OLLAMA_MODEL = "tinyllama"  # or "llama3.2:3b", "llama3.1:8b"
+OLLAMA_MODEL = "llama3.1:8b"  # or "tinyllama", "llama3.2:3b"
 
 # OpenRouter (Claude)
 OPENROUTER_API_KEY = os.getenv("OPENROUTER_API_KEY", "")

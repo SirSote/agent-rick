@@ -1,9 +1,15 @@
-Write a 45-60 second video script explaining: {topic}
+Write the spoken narration for a 45-60 second tech explainer video about: {topic}
 
-Rules:
-- Start with a hook that grabs attention (don't say "today we'll learn")
-- Use simple language, one idea per sentence
-- Include specific numbers and comparisons
-- End with a satisfying conclusion
+CRITICAL RULES:
+- Output ONLY the spoken words. No introductions like "Here is a script about..."
+- Start immediately with the hook. First word should grab attention.
+- NO meta-commentary. Just the script itself.
+- Use contractions (it's, don't, you're) for natural speech.
+- Include specific numbers and comparisons.
+- One idea per sentence.
+- End with a satisfying conclusion, not a cliffhanger.
 
-Just write the narration text, no stage directions or JSON.
+BAD START: "Here is a 45-60 second video script on OSINT..."
+GOOD START: "Every photo you post online contains hidden data about you."
+
+Write the narration now:
