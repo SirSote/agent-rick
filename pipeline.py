@@ -10,6 +10,7 @@ from datetime import datetime
 
 from generate_voice import generate_voice
 from generate_video import generate_video
+from generate_script import generate_script
 
 
 def run_pipeline(
@@ -116,12 +117,15 @@ It's compression through psychology.
 
 def main():
     parser = argparse.ArgumentParser(description="Agent Rick Video Pipeline")
+    parser.add_argument("--topic", "-t", help="Generate script from topic using AI")
     parser.add_argument("--script", "-s", help="Script text or name of example (battery, cache, jpeg)")
     parser.add_argument("--file", "-f", help="Path to script text file")
     parser.add_argument("--output", "-o", help="Output directory")
-    parser.add_argument("--name", "-n", default="video", help="Output file name")
+    parser.add_argument("--name", "-n", help="Output file name (auto-generated from topic/script if not set)")
     parser.add_argument("--voice", "-v", default="amy", choices=["amy", "lessac"], help="Voice to use")
     parser.add_argument("--list", "-l", action="store_true", help="List example scripts")
+    parser.add_argument("--ollama-only", action="store_true", help="Only use Ollama for script generation")
+    parser.add_argument("--openrouter-only", action="store_true", help="Only use OpenRouter for script generation")
 
     args = parser.parse_args()
 
@@ -133,26 +137,60 @@ def main():
         return
 
     # Get script text
-    if args.file:
+    script = None
+    auto_name = "video"
+
+    if args.topic:
+        # Generate script from topic using AI
+        print("=" * 50)
+        print("AGENT RICK - AI Script Generation")
+        print("=" * 50)
+        print(f"\nTopic: {args.topic}\n")
+
+        use_openrouter = not args.ollama_only
+        use_ollama = not args.openrouter_only
+
+        result = generate_script(
+            args.topic,
+            use_openrouter=use_openrouter,
+            use_ollama=use_ollama
+        )
+
+        script = result.script
+        auto_name = result.title.lower().replace(" ", "_")[:30]
+
+        print(f"\nGenerated: {result.title}")
+        print(f"Hook: {result.hook}")
+        print(f"Duration estimate: {result.duration_estimate}s")
+        print(f"Script: {len(script)} chars\n")
+
+    elif args.file:
         with open(args.file) as f:
             script = f.read()
+        auto_name = Path(args.file).stem
+
     elif args.script:
         if args.script in EXAMPLE_SCRIPTS:
             script = EXAMPLE_SCRIPTS[args.script]
+            auto_name = args.script
         else:
             script = args.script
+
     else:
         # Default: use battery example
         print("No script provided, using 'battery' example")
+        print("Use --topic 'your topic' to generate a script with AI")
         print("Use --list to see all examples, or --script 'your text here'")
         script = EXAMPLE_SCRIPTS["battery"]
+        auto_name = "battery"
 
     output_dir = Path(args.output) if args.output else None
+    name = args.name if args.name else auto_name
 
     run_pipeline(
         script=script.strip(),
         output_dir=output_dir,
-        name=args.name,
+        name=name,
         voice=args.voice
     )
 

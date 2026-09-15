@@ -1,0 +1,9 @@
+Write a 45-60 second video script explaining: {topic}
+
+Rules:
+- Start with a hook that grabs attention (don't say "today we'll learn")
+- Use simple language, one idea per sentence
+- Include specific numbers and comparisons
+- End with a satisfying conclusion
+
+Just write the narration text, no stage directions or JSON.
