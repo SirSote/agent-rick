@@ -6,7 +6,6 @@ Creates videos with animated word-by-word captions
 
 import subprocess
 import json
-import tempfile
 from pathlib import Path
 from dataclasses import dataclass
 from typing import List, Optional
@@ -175,6 +174,22 @@ def generate_simple_captions(
     return output_path
 
 
+def escape_ffmpeg_text(text: str) -> str:
+    """Escape special characters for FFmpeg drawtext filter"""
+    # Order matters: escape backslash first
+    replacements = [
+        ("\\", "\\\\"),
+        ("'", "'\\''"),
+        (":", "\\:"),
+        ("%", "\\%"),
+        ("[", "\\["),
+        ("]", "\\]"),
+    ]
+    for old, new in replacements:
+        text = text.replace(old, new)
+    return text
+
+
 def generate_video(
     audio_path: Path,
     duration: float,
@@ -189,6 +204,17 @@ def generate_video(
 
     audio_path = Path(audio_path)
     output_path = Path(output_path)
+
+    # Validate inputs
+    if not audio_path.exists():
+        raise FileNotFoundError(f"Audio file not found: {audio_path}")
+
+    if not words:
+        raise ValueError("Words list cannot be empty")
+
+    if duration <= 0:
+        raise ValueError(f"Invalid duration: {duration}")
+
     output_path.parent.mkdir(parents=True, exist_ok=True)
 
     # Generate caption data
@@ -204,7 +230,7 @@ def generate_video(
 
     for i, cap in enumerate(captions):
         # Escape special characters for FFmpeg
-        text = cap["text"].replace("'", "'\\''").replace(":", "\\:")
+        text = escape_ffmpeg_text(cap["text"])
 
         # Position: center of screen, slightly below middle
         x = "(w-text_w)/2"

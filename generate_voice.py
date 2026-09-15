@@ -36,14 +36,25 @@ class VoiceResult:
 def generate_audio(text: str, output_path: Path, voice: str = "amy") -> Path:
     """Generate audio using Piper TTS"""
 
+    if not text or not text.strip():
+        raise ValueError("Text cannot be empty")
+
     voice_model = VOICE_AMY if voice == "amy" else VOICE_LESSAC
 
-    cmd = f'''
-    source {PIPER_ENV}/bin/activate && \
-    echo "{text}" | piper --model {voice_model} --output_file {output_path} 2>/dev/null
-    '''
+    # Use subprocess with stdin to avoid shell injection
+    cmd = f'source {PIPER_ENV}/bin/activate && piper --model {voice_model} --output_file {output_path}'
 
-    subprocess.run(cmd, shell=True, executable='/bin/bash', check=True)
+    result = subprocess.run(
+        cmd,
+        shell=True,
+        executable='/bin/bash',
+        input=text,
+        text=True,
+        capture_output=True
+    )
+
+    if result.returncode != 0:
+        raise RuntimeError(f"Piper TTS failed: {result.stderr}")
 
     if not output_path.exists():
         raise RuntimeError(f"Failed to generate audio: {output_path}")
@@ -78,6 +89,9 @@ def get_word_timestamps(audio_path: Path, model_size: str = "tiny") -> List[Word
 def get_audio_duration(audio_path: Path) -> float:
     """Get audio duration using ffprobe"""
 
+    if not audio_path.exists():
+        raise FileNotFoundError(f"Audio file not found: {audio_path}")
+
     cmd = [
         "ffprobe", "-v", "quiet",
         "-show_entries", "format=duration",
@@ -86,7 +100,18 @@ def get_audio_duration(audio_path: Path) -> float:
     ]
 
     result = subprocess.run(cmd, capture_output=True, text=True)
-    return float(result.stdout.strip())
+
+    if result.returncode != 0:
+        raise RuntimeError(f"ffprobe failed: {result.stderr}")
+
+    stdout = result.stdout.strip()
+    if not stdout:
+        raise RuntimeError(f"ffprobe returned empty duration for: {audio_path}")
+
+    try:
+        return float(stdout)
+    except ValueError:
+        raise RuntimeError(f"ffprobe returned invalid duration: {stdout}")
 
 
 def generate_voice(
