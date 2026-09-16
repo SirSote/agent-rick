@@ -12,12 +12,20 @@ from generate_voice import generate_voice
 from generate_video import generate_video
 from generate_script import generate_script
 
+# Optional Remotion support
+try:
+    from generate_video_remotion import generate_video_remotion
+    REMOTION_AVAILABLE = True
+except ImportError:
+    REMOTION_AVAILABLE = False
+
 
 def run_pipeline(
     script: str,
     output_dir: Path = None,
     name: str = None,
-    voice: str = "amy"
+    voice: str = "amy",
+    use_remotion: bool = False
 ) -> Path:
     """
     Full pipeline: script text → finished video
@@ -27,6 +35,7 @@ def run_pipeline(
         output_dir: Where to save output files
         name: Base name for output files
         voice: "amy" (female) or "lessac" (male)
+        use_remotion: Use Remotion for high-quality rendering
 
     Returns:
         Path to the generated video
@@ -57,15 +66,27 @@ def run_pipeline(
     )
 
     # Step 2: Generate video with captions
-    print("\n[2/2] Generating video...")
     video_path = output_dir / f"{name}.mp4"
 
-    generate_video(
-        audio_path=voice_result.audio_path,
-        duration=voice_result.duration,
-        words=voice_result.words,
-        output_path=video_path
-    )
+    if use_remotion and REMOTION_AVAILABLE:
+        print("\n[2/2] Generating video (Remotion)...")
+        generate_video_remotion(
+            audio_path=voice_result.audio_path,
+            duration=voice_result.duration,
+            words=voice_result.words,
+            output_path=video_path
+        )
+    else:
+        if use_remotion and not REMOTION_AVAILABLE:
+            print("\n[2/2] Remotion not available, using FFmpeg...")
+        else:
+            print("\n[2/2] Generating video (FFmpeg)...")
+        generate_video(
+            audio_path=voice_result.audio_path,
+            duration=voice_result.duration,
+            words=voice_result.words,
+            output_path=video_path
+        )
 
     print("\n" + "=" * 50)
     print("COMPLETE!")
@@ -126,6 +147,7 @@ def main():
     parser.add_argument("--list", "-l", action="store_true", help="List example scripts")
     parser.add_argument("--ollama-only", action="store_true", help="Only use Ollama for script generation")
     parser.add_argument("--openrouter-only", action="store_true", help="Only use OpenRouter for script generation")
+    parser.add_argument("--remotion", "-r", action="store_true", help="Use Remotion for high-quality video rendering")
 
     args = parser.parse_args()
 
@@ -191,7 +213,8 @@ def main():
         script=script.strip(),
         output_dir=output_dir,
         name=name,
-        voice=args.voice
+        voice=args.voice,
+        use_remotion=args.remotion
     )
 
 
