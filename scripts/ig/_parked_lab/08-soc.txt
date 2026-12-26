@@ -1,0 +1,6 @@
+A SOC analyst is not punching firewalls all day.
+You triage alerts, check if they are real, write notes, and escalate the true ones.
+[STEPS: alert | triage | evidence | escalate | close]
+Most of the day is this is nothing, with proof.
+The job is judgment under volume, not movie hacks.
+[LOGO:]

@@ -1,0 +1,6 @@
+You do not need a rack in the garage.
+A used laptop, a hypervisor, and a network that cannot touch your real files is enough.
+[STEPS: old laptop | hypervisor | isolated net | notes]
+Skip the two thousand dollar homelab shopping cart.
+You need isolation and notes more than RGB.
+[LOGO:]

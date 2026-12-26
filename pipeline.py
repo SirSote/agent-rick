@@ -1,8 +1,16 @@
 #!/usr/bin/env python3
 """
-Agent Rick - Full Pipeline
-Script → Voice → Video in one command
+DEPRECATED. Live entry is rick_pipeline.py (Remotion).
+
+This file is the old FFmpeg-only path. Keep it only as an emergency
+(`python rick_pipeline.py --no-remotion`). Do not add features here.
 """
+import sys
+
+print(
+    "DEPRECATED: use python rick_pipeline.py  (this is the old FFmpeg path)",
+    file=sys.stderr,
+)
 
 import argparse
 from pathlib import Path

@@ -1,0 +1,7 @@
+Kali is a toolbox. Ubuntu is a house.
+Beginners who start on Kali break the house while learning the hammer.
+[COMPARE: Kali tools vs Ubuntu daily driver]
+Use Ubuntu or Debian to learn users, packages, and networking.
+Open Kali in a virtual machine when you have a lab and a written scope.
+Start where you can fail safely.
+[LOGO:]

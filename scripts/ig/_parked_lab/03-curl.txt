@@ -1,0 +1,9 @@
+curl dash I is a polite knock. You get headers, not the whole site.
+HTTP 200 means the door opened.
+server tells you the software if they forgot to hide it.
+[DIAGRAM: curl -I → status → headers]
+cache-control says how long copies live.
+strict-transport-security says browsers must stay on HTTPS.
+set-cookie is a tracking bracelet. Read it before you ignore it.
+Headers are the gossip. The body is the novel.
+[LOGO:]

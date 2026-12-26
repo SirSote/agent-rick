@@ -1,0 +1,23 @@
+This one command just published your kernel.
+
+You type uname dash a thinking it is a hello. It is not.
+
+[DIAGRAM: type it | kernel prints | string leaves the box]
+
+It prints the operating system, the hostname, the kernel, the architecture, and a build stamp.
+
+[STEPS: Linux | hostname | kernel | arch | build]
+
+That whole line is a fingerprint. Same kernel means the same class of bugs.
+
+Paste it in a public ticket and you just mailed strangers a shopping list for this box.
+
+[COMPARE: lab notes vs public ticket]
+
+Keep the full dump in your lab notes. Redact hostname and version before you post a screenshot.
+
+[NOTE: full dump stays local]
+
+You asked who is logged in. You handed over a map. Think before you paste uname.
+
+[LOGO:]

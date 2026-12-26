@@ -1,0 +1,7 @@
+Your screenshot just leaked a hostname, an IP, and a token.
+Before you post a terminal, blur addresses, home paths, API keys, cookies, and emails.
+[STEPS: IPs | home paths | tokens | cookies | emails]
+whoami is usually fine. cat dot env is not.
+One red rectangle is cheaper than rotating every secret tonight.
+[NOTE: redact then post]
+[LOGO:]

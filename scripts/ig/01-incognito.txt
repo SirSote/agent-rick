@@ -1,0 +1,17 @@
+You just opened Incognito so Chrome would not save the tab.
+
+That little spy window does not hide you.
+
+Your roommate will not see the search. Cafe Wi-Fi still can. The site still can.
+
+[STEPS: you tap Incognito | phone forgets the tab | cafe wifi still logs you]
+
+Incognito only skips history on your phone. School wifi, your carrier, Instagram itself still see the visit.
+
+[COMPARE: your phone | tab gone | cafe wifi | visit logged]
+
+[DIAGRAM: you tap | cafe wifi | the site]
+
+Private is a sticker on the window. Invisible is a myth.
+
+[LOGO:]

@@ -6,12 +6,24 @@ __pycache__/
 *.egg-info/
 .eggs/
 
-# Virtual environment
+# Virtual environments
 venv/
+venv-chatterbox/
 .venv/
 
-# Output files
+# Renders and local output
 output/
+*.mp4
+*.wav
+*.m4a
+
+# Voice prints and discarded takes stay on this machine
+assets/voice/
+
+# Remotion
+remotion/node_modules/
+remotion/public/
+remotion/dist/
 
 # IDE
 .vscode/

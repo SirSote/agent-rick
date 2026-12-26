@@ -209,12 +209,9 @@ def generate_script(
             print("JSON parsing failed, extracting script from plain text...")
             data = extract_script_from_plain_text(raw_response)
 
-    # Extract script text (remove visual markers for TTS)
-    script_text = data.get("script", "")
-    script_text = re.sub(r'\[COUNTER:.*?\]', '', script_text)
-    script_text = re.sub(r'\[DIAGRAM:.*?\]', '', script_text)
-    script_text = re.sub(r'\[COMPARE:.*?\]', '', script_text)
-    script_text = re.sub(r'\s+', ' ', script_text).strip()
+    # Keep [COUNTER:] / [DIAGRAM:] / [COMPARE:] for rick_pipeline.detect_scenes.
+    # TTS stripping happens in rick_pipeline.split_script_markers().
+    script_text = data.get("script", "").strip()
 
     return ScriptResult(
         title=data.get("title", topic),

@@ -1,11 +1,11 @@
 {
-  "name": "zero-video",
+  "name": "agent-rick",
   "version": "1.0.0",
-  "description": "ZERO - Cybersecurity Influencer Video Generator",
+  "description": "SirSote explainer reels (Remotion)",
   "scripts": {
     "start": "remotion studio",
-    "build": "remotion render ZeroVideo",
-    "render": "remotion render ZeroVideo out/video.mp4",
+    "build": "remotion render RickVideo",
+    "render": "remotion render RickVideo out/video.mp4",
     "preview": "remotion preview"
   },
   "dependencies": {

@@ -1,0 +1,17 @@
+Delete does not mean gone.
+
+You swipe a photo off the camera roll and you think it left the phone.
+
+[STEPS: you tap delete | the app hides it | the chip still has it]
+
+The file is unmarked, not erased. Recently deleted is a waiting room. Your cloud backup is another copy.
+
+[COMPARE: camera roll | empty | backups | still there]
+
+[DIAGRAM: camera roll | trash | the cloud]
+
+Deleting is a myth. You will not wipe it for good with one swipe.
+
+Be careful what you archive. If you already backed it up, it is not gone.
+
+[LOGO:]

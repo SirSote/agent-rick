@@ -1,0 +1,10 @@
+This is why apps load instantly the second time you open them.
+The first visit, your browser downloads images, scripts, fonts, the whole page.
+It also saves copies in a hidden folder called the cache.
+[STEPS: Download | Save cache | Load local]
+Next visit, it checks the cache first.
+If the files have not changed, it loads them locally.
+That is about 10 times [COUNTER: 0 to 10x] faster than downloading again.
+Security folks care because stale or stolen cache is leftover secrets on disk.
+[DIAGRAM: Browser → Cache → Instant page]
+[LOGO:]

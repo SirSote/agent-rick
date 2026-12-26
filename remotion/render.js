@@ -1,9 +1,9 @@
 #!/usr/bin/env node
 /**
- * Render script for ZERO videos
- * Called by Python pipeline with props JSON
+ * AGENT RICK - Remotion Render Script
+ * Renders rick-style explainer videos with animated captions
  *
- * Usage: node render.js --props props.json --output video.mp4
+ * Usage: node render.js --props props.json --output video.mp4 --duration 30
  */
 
 const { bundle } = require("@remotion/bundler");
@@ -17,14 +17,17 @@ async function render() {
   const propsIndex = args.indexOf("--props");
   const outputIndex = args.indexOf("--output");
   const durationIndex = args.indexOf("--duration");
+  const compositionIndex = args.indexOf("--composition");
+  const compositionId =
+    compositionIndex !== -1 ? args[compositionIndex + 1] : "RickVideo";
 
   if (propsIndex === -1 || outputIndex === -1) {
     console.error("Usage: node render.js --props <file.json> --output <video.mp4> [--duration <seconds>]");
     process.exit(1);
   }
 
-  const propsFile = args[propsIndex + 1];
-  const outputFile = args[outputIndex + 1];
+  const propsFile = path.resolve(args[propsIndex + 1]);
+  const outputFile = path.resolve(args[outputIndex + 1]);
   const duration = durationIndex !== -1 ? parseFloat(args[durationIndex + 1]) : null;
 
   // Load props
@@ -49,22 +52,26 @@ async function render() {
   // Get composition
   const composition = await selectComposition({
     serveUrl: bundleLocation,
-    id: "ZeroVideo",
+    id: compositionId,
     inputProps: props,
   });
 
   // Override duration if provided
   composition.durationInFrames = durationInFrames;
 
-  console.log(`Rendering ${durationInFrames} frames (${durationInFrames / fps}s)...`);
+  console.log(`Composition ${compositionId} ${composition.width}x${composition.height}`);
+  console.log(`Props: ${props.words?.length || 0} words, ${props.scenes?.length || 0} scenes`);
 
-  // Render
+  // One frame at a time. Default Remotion concurrency hammers all 16 threads
+  // on the 3700X and overheats this box. Slow is the point.
   await renderMedia({
     composition,
     serveUrl: bundleLocation,
     codec: "h264",
     outputLocation: outputFile,
     inputProps: props,
+    concurrency: 1,
+    x264Preset: "medium",
     onProgress: ({ progress }) => {
       process.stdout.write(`\rProgress: ${Math.round(progress * 100)}%`);
     },

@@ -1,0 +1,9 @@
+Five commands. That is the whole beginner kit.
+whoami tells you which user you are.
+uname -a tells you what machine you are on.
+ls -la shows hidden files, not just the pretty ones.
+curl -I reads headers without downloading the page.
+ss -tulpn shows what is listening. Skip netstat. It is dying.
+[STEPS: whoami | uname -a | ls -la | curl -I | ss -tulpn]
+Learn these before you open Kali tool menus.
+[LOGO:]

@@ -1,0 +1,6 @@
+Beginners think hacking is typing fast until a padlock opens.
+It is scoped, authorized testing, or it is a crime.
+[NOTE: authorization first]
+The skill is finding how systems fail, then writing it down so it can be fixed.
+No scope, no test. Curiosity is not consent.
+[LOGO:]

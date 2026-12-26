@@ -1,84 +1,72 @@
-import { AbsoluteFill, useCurrentFrame, useVideoConfig, interpolate } from "remotion";
-import { COLORS } from "../styles";
+import { AbsoluteFill, useCurrentFrame, useVideoConfig } from "remotion";
+import { COLORS, FONTS } from "../styles";
 
-/**
- * Animated cyber background with grid and glow effects
- */
+/** Tight 01 rain packed at glyph width. One node per column. */
 export const Background: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, width, height } = useVideoConfig();
-
-  // Slow pulse effect
-  const pulse = interpolate(
-    frame % (fps * 4),
-    [0, fps * 2, fps * 4],
-    [0.3, 0.6, 0.3]
-  );
-
-  // Grid animation offset
-  const gridOffset = (frame * 0.5) % 50;
+  const { width, height } = useVideoConfig();
+  const font = 20;
+  const lineH = 20;
+  const cols = Math.floor(width / font);
+  const rows = Math.ceil(height / lineH) + 4;
 
   return (
-    <AbsoluteFill>
-      {/* Base gradient */}
+    <AbsoluteFill style={{ background: COLORS.bgDark, overflow: "hidden" }}>
       <div
         style={{
           position: "absolute",
-          inset: 0,
-          background: `radial-gradient(ellipse at 50% 30%, ${COLORS.bgGlow} 0%, ${COLORS.bgDark} 70%)`,
-        }}
-      />
-
-      {/* Animated grid */}
-      <svg
-        width={width}
-        height={height}
-        style={{
-          position: "absolute",
-          inset: 0,
-          opacity: 0.15,
-        }}
-      >
-        <defs>
-          <pattern
-            id="grid"
-            width="50"
-            height="50"
-            patternUnits="userSpaceOnUse"
-            patternTransform={`translate(0, ${gridOffset})`}
-          >
-            <path
-              d="M 50 0 L 0 0 0 50"
-              fill="none"
-              stroke={COLORS.primary}
-              strokeWidth="0.5"
-            />
-          </pattern>
-        </defs>
-        <rect width="100%" height="100%" fill="url(#grid)" />
-      </svg>
-
-      {/* Central glow */}
-      <div
-        style={{
-          position: "absolute",
-          top: "20%",
+          top: "42%",
           left: "50%",
           transform: "translate(-50%, -50%)",
-          width: 600,
-          height: 600,
+          width: 480,
+          height: 480,
           borderRadius: "50%",
-          background: `radial-gradient(circle, ${COLORS.primary}${Math.round(pulse * 20).toString(16).padStart(2, '0')} 0%, transparent 70%)`,
-          filter: "blur(60px)",
+          background: `radial-gradient(circle, ${COLORS.bgGlow} 0%, transparent 70%)`,
+          filter: "blur(70px)",
         }}
       />
-
-      {/* Bottom vignette */}
+      {Array.from({ length: cols }).map((_, col) => {
+        const speed = 1.2 + (col % 5) * 0.18;
+        const shift = Math.floor((frame * speed + col * 9) % rows);
+        const lines = Array.from({ length: rows }, (__, row) => {
+          const r = (row + shift) % rows;
+          return (col * 17 + r * 9 + Math.floor(frame / 2)) % 2 === 0 ? "1" : "0";
+        });
+        return (
+          <div
+            key={col}
+            style={{
+              position: "absolute",
+              left: col * font,
+              top: 0,
+              width: font,
+              color: COLORS.primary,
+              opacity: 0.12,
+              fontFamily: FONTS.mono,
+              fontSize: font,
+              lineHeight: `${lineH}px`,
+              letterSpacing: 0,
+              whiteSpace: "pre",
+              textAlign: "center",
+            }}
+          >
+            {lines.join("\n")}
+          </div>
+        );
+      })}
       <div
         style={{
           position: "absolute",
           inset: 0,
-          background: `linear-gradient(to top, ${COLORS.bgDark} 0%, transparent 30%)`,
+          background: `repeating-linear-gradient(0deg, transparent, transparent 2px, ${COLORS.scanline} 2px, ${COLORS.scanline} 4px)`,
+          pointerEvents: "none",
+        }}
+      />
+      <div
+        style={{
+          position: "absolute",
+          inset: 0,
+          background: `linear-gradient(to top, ${COLORS.bgDark} 0%, transparent 22%)`,
         }}
       />
     </AbsoluteFill>
